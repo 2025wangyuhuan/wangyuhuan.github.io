@@ -1,0 +1,130 @@
+<!-- 热销排行 -->
+        <div class="goods-section">
+            <div class="section-head">
+                <h3>热销排行</h3>
+                <a class="more-link">查看全部 →</a >
+            </div>
+            <div class="goods-grid">
+                <div class="goods-card" onclick="openDetail(5)">
+                    <div class="goods-pic">
+                        <img src="https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/04/01/ChMkK2eOis2IShNSAAC1Ae2QJYkAAoGEgHMAJAAALUZ993.jpg" alt="">
+                    </div>
+                    <div class="goods-info">
+                        <div class="goods-tip">平板电脑</div>
+                        <div class="goods-name">iPad Air 11英寸 M3芯片</div>
+                        <div class="star">⭐⭐⭐⭐⭐</div>
+                        <div class="price">¥3,800.00</div>
+                    </div>
+                </div>
+                <div class="goods-card" onclick="openDetail(6)">
+                    <div class="goods-pic">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.BBcyrgf1PNaUuAs4Zg0r-AHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+                    </div>
+                    <div class="goods-info">
+                        <div class="goods-tip">电脑配件</div>
+                        <div class="goods-name">联想异能者蓝牙鼠标双模无线鼠标</div>
+                        <div class="star">⭐⭐⭐⭐⭐</div>
+                        <div class="price">¥62.00</div>
+                    </div>
+                </div>
+                <div class="goods-card" onclick="openDetail(7)">
+                    <div class="goods-pic">
+                        <img src="https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/0E/0E/ChMkK2djvOyISHBoAAIQDxPl94YAAm7gAGFvH4AAhAn386.jpg" alt="">
+                    </div>
+                    <div class="goods-info">
+                        <div class="goods-tip">电脑配件</div>
+                        <div class="goods-name">RK R98静音三模机械键盘</div>
+                        <div class="star">⭐⭐⭐⭐⭐</div>
+                        <div class="price">¥203.00</div>
+                    </div>
+                </div>
+                <div class="goods-card" onclick="openDetail(8)">
+                    <div class="goods-pic">
+                        <img src="https://tse2-mm.cn.bing.net/th/id/OIP-C.JfDdsZIzRJhmjqN9B49hQwHaE7?w=263&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="">
+                    </div>
+                    <div class="goods-info">
+                        <div class="goods-tip">VR设备</div>
+                        <div class="goods-name">智能AR眼镜</div>
+                        <div class="star">⭐⭐⭐⭐⭐</div>
+                        <div class="price">¥2,785.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-bottom:40px;color:#666;">页面到底没有了！</div>
+    </div>
+    <!-- 商品详情页 -->
+    <div id="detail-page" class="detail-page">
+        <span class="back-home" onclick="backHome()">← 返回首页</span>
+        <div class="detail-top">
+            <div class="detail-img">
+                < img id="detailImg" src="" alt="">
+            </div>
+            <div class="detail-right">
+                <h2 id="d-name">商品名称</h2>
+                <div class="star">⭐⭐⭐⭐⭐</div>
+                <div class="detail-price" id="d-price">¥0.00</div>
+                <div class="detail-desc" id="d-desc">商品介绍</div>
+                <div class="btn-group">
+                    <button class="btn-cart" onclick="addCart()">加入购物车</button>
+                    <button class="btn-buy" onclick="buyNow()">立即购买</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 购物车页面 -->
+    <div id="cart-page" class="cart-page">
+        <span class="back-home" onclick="backHome()">← 返回首页</span>
+        <h2 style="margin-bottom:20px;">我的购物车</h2>
+        <div id="cart-list"></div>
+        <div class="cart-bottom">
+            <span class="total-text">合计：<span class="total-price" id="cart-total">¥0.00</span></span>
+            <button class="btn-settle" onclick="goSettle()">去结算</button>
+        </div>
+    </div>
+    <!-- 结算确认页 -->
+    <div id="settle-page" class="settle-page">
+        <span class="back-home" onclick="backHome()">← 返回首页</span>
+        <h2 style="margin-bottom:20px;">确认订单</h2>
+        <div class="settle-block">
+            <h3>收货地址</h3>
+            <input class="addr-input" id="nameIn" placeholder="收货人姓名">
+            <input class="addr-input" id="phoneIn" placeholder="联系电话">
+            <input class="addr-input" id="addrIn" placeholder="详细收货地址">
+        </div>
+        <div class="settle-block">
+            <h3>商品清单</h3>
+            <div id="settle-goods"></div>
+        </div>
+        <div class="settle-footer">
+            <span class="total-text">实付金额：<span class="total-price" id="settle-total">¥0.00</span></span>
+            <button class="submit-order" onclick="submitOrder()">提交订单</button>
+        </div>
+    </div>
+    <!-- 我的订单页 -->
+    <div id="order-page" class="order-page">
+        <span class="back-home" onclick="backHome()">← 返回首页</span>
+        <h2 style="margin-bottom:20px;">我的订单</h2>
+        <div id="order-list"></div>
+    </div>
+    <!-- 评价弹窗 -->
+    <div class="eval-mask" id="evalMask">
+        <div class="eval-box">
+            <h3>商品评价</h3>
+            <div class="star-select" id="starWrap">
+                <span onclick="setStar(1)">★</span>
+                <span onclick="setStar(2)">★</span>
+                <span onclick="setStar(3)">★</span>
+                <span onclick="setStar(4)">★</span>
+                <span onclick="setStar(5)">★</span>
+            </div>
+            <textarea class="eval-textarea" id="evalContent"></textarea>
+            <div class="eval-btn-row">
+                <button class="eval-submit" onclick="submitEval()">提交评价</button>
+                <button class="eval-cancel" onclick="closeEval()">取消</button>
+            </div>
+        </div>
+    </div>
+    <!-- 提示弹窗 -->
+    <div class="tip-alert" id="tip">已加入购物车！
+    </div>
