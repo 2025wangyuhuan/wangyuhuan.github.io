@@ -1,0 +1,213 @@
+//=====购物车逻辑=====
+        function addCart(){
+            let g = goodsList[currentGoodsId];
+            let has = cart.find(item=>item.id===currentGoodsId);
+            if(has){
+                has.num +=1;
+            }else{
+                cart.push({
+                    id:currentGoodsId,
+                    name:g.name,
+                    price:g.price,
+                    img:g.img,
+                    num:1
+                })
+            }
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            showTip("已加入购物车！");
+        }
+        function buyNow(){
+            addCart();
+            openCart();
+            goSettle();
+        }
+        function renderCart(){
+            let box = document.getElementById("cart-list");
+            if(cart.length===0){
+                box.innerHTML = "<div class='empty-cart'>购物车空空如也</div>";
+                document.getElementById("cart-total").innerText="¥0.00";
+                return;
+            }
+            let html = "";
+            let total = 0;
+            cart.forEach((item,idx)=>{
+                let p = Number(item.price)*item.num;
+                total += p;
+                html += `
+                <div class="cart-item">
+                    <div class="cart-img"><img src="${item.img}"></div>
+                    <div class="cart-name">${item.name}</div>
+                    <div class="cart-price">¥${item.price}</div>
+                    <div class="cart-num">
+                        <button onclick="cartMinus(${idx})">-</button>
+                        <input type="text" value="${item.num}" onchange="cartChange(${idx},this.value)">
+                        <button onclick="cartAdd(${idx})">+</button>
+                    </div>
+                    <div class="cart-del" onclick="cartDel(${idx})">删除</div>
+                </div>`
+            })
+            box.innerHTML = html;
+            document.getElementById("cart-total").innerText = "¥"+total.toFixed(2);
+        }
+        function cartAdd(i){
+            cart[i].num++;
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            renderCart();
+        }
+        function cartMinus(i){
+            if(cart[i].num>1){
+                cart[i].num--;
+            }else{
+                cart.splice(i,1);
+            }
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            renderCart();
+        }
+        function cartChange(i,val){
+            let n = parseInt(val);
+            if(isNaN(n)||n<=0){
+                cart.splice(i,1);
+            }else{
+                cart[i].num = n;
+            }
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            renderCart();
+        }
+        function cartDel(i){
+            cart.splice(i,1);
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            renderCart();
+        }
+        function goSettle(){
+            cartPage.style.display="none";
+            settlePage.style.display="block";
+            let goodsDom = document.getElementById("settle-goods");
+            let html = "";
+            let total = 0;
+            cart.forEach(g=>{
+                let sub = Number(g.price)*g.num;
+                total += sub;
+                html += `<div class="settle-item">
+                    <div class="settle-name">${g.name}</div>
+                    <div class="settle-p">¥${g.price}</div>
+                    <div class="settle-n">×${g.num}</div>
+                </div>`
+            })
+            goodsDom.innerHTML = html;
+            settleTotal = total;
+            document.getElementById("settle-total").innerText = "¥"+total.toFixed(2);
+        }
+        function submitOrder(){
+            let name = document.getElementById("nameIn").value.trim();
+            let phone = document.getElementById("phoneIn").value.trim();
+            let addr = document.getElementById("addrIn").value.trim();
+            if(!name||!phone||!addr){
+                showTip("请填写完整收货信息");
+                return;
+            }
+            let newOrder = {
+                name,phone,addr,
+                time:new Date().toLocaleString(),
+                status:"待收货",
+                goods:JSON.parse(JSON.stringify(cart)),
+                total:settleTotal.toFixed(2),
+                evalStar:0,
+                evalContent:""
+            }
+            orderList.push(newOrder);
+            localStorage.setItem("techOrder",JSON.stringify(orderList));
+            //清空购物车
+            cart = [];
+            localStorage.setItem("techCart",JSON.stringify(cart));
+            showTip("下单成功！");
+            openOrder();
+        }
+        // 渲染订单
+         function renderOrder() {
+             const orderDom = document.getElementById("order-list");
+             if(orderList.length === 0){
+                 orderDom.innerHTML = "<div class='empty-cart'>暂无订单</div>";
+                 return;
+             }
+             let html = "";
+             orderList.forEach((order, oIdx)=>{
+                 let goodsHtml = "";
+                 order.goods.forEach(g=>{
+                     goodsHtml += `<div style="padding:4px 0">${g.name} ×${g.num}  ¥${g.price}</div>`
+                 })
+                 let evalInfo = "";
+                 if(order.evalContent){
+                     evalInfo = `<div class="eval-record">评价：${"★".repeat(order.evalStar)} ${order.evalContent}</div>`
+                 }
+                 html += `
+                     <div class="order-item">
+                         <div class="order-top">
+                             <div>下单时间：${order.time}</div>
+                             <div class="order-status">${order.status}</div>
+                         </div>
+                         <div>收货人：${order.name} ${order.phone}</div>
+                         <div>地址：${order.addr}</div>
+                         <div style="margin:8px 0">${goodsHtml}</div>
+                         <div>订单总额：<span style="color:#e6212a;font-weight:bold">¥${order.total}</span></div>
+                         ${evalInfo}
+                         <div class="order-btn-group">
+                             ${order.status === "待收货" ? `<button onclick="openEval(${oIdx})">去评价</button>` : ""}
+                             <button class="del-order" onclick="delOrder(${oIdx})">删除订单</button>
+                         </div>
+                     </div>
+                 `
+             })
+             orderDom.innerHTML = html;
+         }
+
+         // 打开评价弹窗
+         function openEval(oIdx){
+             evalOrderIndex = oIdx;
+             evalStar = 0;
+             // 重置星星
+             const stars = document.querySelectorAll("#starWrap span");
+             stars.forEach(s=>s.classList.remove("active"));
+             document.getElementById("evalContent").value = "";
+             evalMask.style.display = "flex";
+         }
+
+         // 设置星级
+         function setStar(num){
+             evalStar = num;
+             const stars = document.querySelectorAll("#starWrap span");
+             stars.forEach((s,i)=>{
+                 s.classList.toggle("active", i < num);
+             })
+         }
+
+         // 提交评价
+         function submitEval(){
+             if(evalStar === 0){
+                 showTip("请选择评分");
+                 return;
+             }
+             const content = document.getElementById("evalContent").value.trim();
+             orderList[evalOrderIndex].evalStar = evalStar;
+             orderList[evalOrderIndex].evalContent = content || "好评";
+             orderList[evalOrderIndex].status = "已完成";
+             localStorage.setItem("techOrder", JSON.stringify(orderList));
+             closeEval();
+             showTip("评价成功");
+             renderOrder();
+         }
+
+         // 关闭评价弹窗
+         function closeEval(){
+             evalMask.style.display = "none";
+         }
+
+         // 删除订单
+         function delOrder(oIdx){
+             orderList.splice(oIdx,1);
+             localStorage.setItem("techOrder", JSON.stringify(orderList));
+             renderOrder();
+             showTip("订单已删除");
+         }
+    </script>
+</body>
+</html>
