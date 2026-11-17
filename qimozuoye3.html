@@ -1,0 +1,63 @@
+<div id="home-page">
+        <!-- 主区域：左侧分类 + Banner【改造后的轮播HTML】 -->
+        <div class="wrap">
+            <div class="cate-left">
+                <div class="cate-title">☰ 商品分类</div>
+                <div class="cate-item">智能手机 <span> ></span></div>
+                <div class="cate-item">笔记本电脑 <span> ></span></div>
+                <div class="cate-item">摄影摄像 <span> ></span></div>
+                <div class="cate-item">音频设备 <span> ></span></div>
+                <div class="cate-item">游戏设备 <span> ></span></div>
+                <div class="cate-item">智能穿戴 <span> ></span></div>
+                <div class="cate-item">智能家居 <span> ></span></div>
+            </div>
+            <div class="banner" id="bannerBox">
+                <button class="banner-prev" id="prevBtn">&lt;</button>
+                <button class="banner-next" id="nextBtn">&gt;</button>
+                <div class="banner-wrapper">
+                    <div class="banner-list" id="bannerList">
+                        <!-- 轮播项，data-goods-id 对应goodsList下标 -->
+                        <div class="banner-item" data-goods-id="0">
+                            <div class="banner-bg">
+                                <div class="banner-text">
+                                    <span class="banner-tag">限时特惠</span>
+                                    <h2>macbook air</h2>
+                                    <p>搭载最新 M3 芯片，性能提升 50%，轻薄便携，办公首选。</p >
+                                    <button class="banner-btn" onclick="openDetail(0)">查看详情</button>
+                                </div>
+                                <div class="banner-img-area">
+                                    <img src="https://cdn.cnbj1.fds.api.mi-img.com/nr-pub/202501020955_68f8eccb35bb474d12e041720fe56d5a.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="banner-item" data-goods-id="1">
+                            <div class="banner-bg">
+                                <div class="banner-text">
+                                    <span class="banner-tag">新品首发</span>
+                                    <h2>Apple Watch Series 10</h2>
+                                    <p>健康监测、运动记录，全天候陪伴你的智能手表。</p >
+                                    <button class="banner-btn" onclick="openDetail(1)">查看详情</button>
+                                </div>
+                                <div class="banner-img-area">
+                                    <img src="https://img14.360buyimg.com/pop/jfs/t1/242379/19/26534/28792/67500ac9Fb877e7a0/edbf54a53d282fa0.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="banner-item" data-goods-id="5">
+                            <div class="banner-bg">
+                                <div class="banner-text">
+                                    <span class="banner-tag">热销爆款</span>
+                                    <h2>iPad Air M3</h2>
+                                    <p>绘画网课娱乐全能平板，轻薄高性能。</p >
+                                    <button class="banner-btn" onclick="openDetail(5)">查看详情</button>
+                                </div>
+                                <div class="banner-img-area">
+                                    <img src="https://cdn.cnbj1.fds.api.mi-img.com/nr-upload-outer/81F864EA44EB8E676D130A26C239A38C_1788763560360.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="dotsWrap"></div>
+            </div>
+        </div>
