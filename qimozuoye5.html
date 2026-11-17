@@ -1,0 +1,92 @@
+<script>
+        //商品数据，新增img字段，在这里填写图片地址
+        const goodsList = [
+            { name: "MacBook Air", price: "5999.00", desc: "搭载M3芯片，轻薄便携，适合办公学习。", img: "https://cdn.cnbj1.fds.api.mi-img.com/nr-pub/202501020955_68f8eccb35bb474d12e041720fe56d5a.png" },
+            { name: "Apple Watch Series 10", price: "1968.00", desc: "智能穿戴手表，健康监测、运动记录。", img: "https://img14.360buyimg.com/pop/jfs/t1/242379/19/26534/28792/67500ac9Fb877e7a0/edbf54a53d282fa0.png" },
+            { name: "vivo iqoo耳机", price: "370.00", desc: "低延迟游戏耳机，音质清晰，续航长久。", img: "https://m.360buyimg.com/mobilecms/s750x750_jfs/t1/219472/33/32550/30452/64b2b01aF1a38a1ad/de79ee332284afae.jpg!q80.dpg" },
+            { name: "漫步者花再Halo Pixel音箱", price: "359.00", desc: "灯光氛围音箱，音质饱满，桌面好物。", img: "https://am.zdmimg.com/202403/17/65f6f657b1400295.jpg_e1080.jpg" },
+            { name: "大疆DJI Mini 4K无人机", price: "2799.00", desc: "拍摄清晰，定位精准稳定。", img: "https://a.zdmimg.com/202412/18/67622d1fe5c173163.jpg_e680.jpg" },
+            { name: "iPad Air 11英寸 M3芯片", price: "3800.00", desc: "平板绘画、网课、娱乐全能机型。", img: "https://cdn.cnbj1.fds.api.mi-img.com/nr-upload-outer/81F864EA44EB8E676D130A26C239A38C_1788763560360.png" },
+            { name: "联想异能者蓝牙鼠标", price: "62.00", desc: "静音无线鼠标，办公舒适。", img: "https://ts1.tc.mm.bing.net/th/id/OIP-C.BBcyrgf1PNaUuAs4Zg0r-AHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { name: "RK R98静音三模机械键盘", price: "203.00", desc: "三模连接，静音轴体，办公游戏两用。", img: "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/0E/0E/ChMkK2djvOyISHBoAAIQDxPl94YAAm7gAGFvH4AAhAn386.jpg" },
+            { name: "智能AR眼镜", price: "2785.00", desc: "随身巨幕，观影游戏AR眼镜。", img: "https://tse2-mm.cn.bing.net/th/id/OIP-C.JfDdsZIzRJhmjqN9B49hQwHaE7?w=263&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" }
+        ];
+        let currentGoodsId = 0;
+        let cart = JSON.parse(localStorage.getItem("techCart")) || [];
+        let orderList = JSON.parse(localStorage.getItem("techOrder")) || [];
+        let settleTotal = 0;
+        let evalOrderIndex = null;
+        let evalStar = 0;
+        const homePage = document.getElementById("home-page");
+        const detailPage = document.getElementById("detail-page");
+        const cartPage = document.getElementById("cart-page");
+        const settlePage = document.getElementById("settle-page");
+        const orderPage = document.getElementById("order-page");
+        const tip = document.getElementById("tip");
+        const evalMask = document.getElementById("evalMask");
+
+        // ================= 轮播JS =================
+        const bannerList = document.getElementById("bannerList");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const dotsWrap = document.getElementById("dotsWrap");
+        const bannerBox = document.getElementById("bannerBox");
+        const bannerItems = document.querySelectorAll(".banner-item");
+        let bannerIndex = 0;
+        const bannerTotal = bannerItems.length;
+        let bannerTimer = null;
+
+        //生成小圆点
+        function createDots(){
+            dotsWrap.innerHTML = "";
+            for(let i=0;i<bannerTotal;i++){
+                const dot = document.createElement("span");
+                dot.className = "dot";
+                if(i===0) dot.classList.add("active");
+                dot.onclick = ()=>{
+                    bannerIndex = i;
+                    changeBanner();
+                }
+                dotsWrap.appendChild(dot);
+            }
+        }
+        function changeBanner(){
+            bannerList.style.transform = `translateX(-${bannerIndex * 100}%)`;
+            //更新圆点
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((d,i)=>{
+                d.classList.toggle("active", i===bannerIndex);
+            })
+        }
+        function nextBanner(){
+            bannerIndex = (bannerIndex + 1) % bannerTotal;
+            changeBanner();
+        }
+        function prevBanner(){
+            bannerIndex = (bannerIndex -1 + bannerTotal) % bannerTotal;
+            changeBanner();
+        }
+        //自动轮播
+        function startAuto(){
+            bannerTimer = setInterval(nextBanner,3000);
+        }
+        function stopAuto(){
+            clearInterval(bannerTimer);
+        }
+        //箭头点击
+        nextBtn.onclick = nextBanner;
+        prevBtn.onclick = prevBanner;
+        //悬浮暂停
+        bannerBox.onmouseenter = stopAuto;
+        bannerBox.onmouseleave = startAuto;
+        //点击轮播图片/文字区域跳转详情
+        bannerItems.forEach(item=>{
+            item.onclick = function(e){
+                //如果点的是按钮，不触发这个事件，防止两次执行
+                if(e.target.classList.contains("banner-btn")) return;
+                let gid = Number(this.dataset.goodsId);
+                openDetail(gid);
+            }
+        })
+        createDots();
+        startAuto();
